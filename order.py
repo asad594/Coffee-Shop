@@ -2,6 +2,8 @@
 
 from menu import SIZES, get_name, get_price
 
+TAX_RATE = 0.05  # 5% sales tax
+
 
 class Order:
     def __init__(self, customer="Walk-in"):
@@ -28,8 +30,11 @@ class Order:
     def subtotal(self):
         return sum(get_price(c, s) * q for c, s, q in self.items)
 
+    def tax(self):
+        return round(self.subtotal() * TAX_RATE)
+
     def total(self):
-        return self.subtotal()
+        return self.subtotal() + self.tax()
 
     def receipt(self):
         lines = ["-" * 44, f"Customer: {self.customer}", "-" * 44]
@@ -38,6 +43,8 @@ class Order:
             label = f"{qty} x {get_name(code)} ({SIZES[size]})"
             lines.append(f"{label:<34}{amount:>10}")
         lines.append("-" * 44)
+        lines.append(f"{'Subtotal':<34}{self.subtotal():>10}")
+        lines.append(f"{'Sales tax (5%)':<34}{self.tax():>10}")
         lines.append(f"{'TOTAL (Rs)':<34}{self.total():>10}")
         lines.append("-" * 44)
         return "\n".join(lines)
