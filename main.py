@@ -7,8 +7,9 @@ OPTIONS = """
 1. Show menu
 2. Add item to order
 3. Remove item from order
-4. View bill
-5. Checkout
+4. Apply discount code
+5. View bill
+6. Checkout
 0. Exit"""
 
 
@@ -32,8 +33,11 @@ def main():
                 size = input("Size (S/M/L): ") or "M"
                 print("Item removed." if order.remove_item(code, size) else "Item not in order.")
             elif choice == "4":
-                print(order.receipt())
+                order.apply_discount(input("Discount code: "))
+                print(f"Discount of {order.discount_rate}% applied.")
             elif choice == "5":
+                print(order.receipt())
+            elif choice == "6":
                 print(order.receipt())
                 print("Thank you! Please collect your order at the counter.")
                 order = Order(input("Next customer name: ").strip() or "Walk-in")
