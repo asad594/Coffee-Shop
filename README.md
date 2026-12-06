@@ -34,4 +34,4 @@ python -m unittest -v
 ## Branches used
 - `main` – stable code
 - `feature/discounts` – discount codes (merged with `git merge`)
-- `feature/order-history` – order history (merged with a Pull Request)
+- `feature/order-history` – order history (merged with `git merge --no-ff`)
