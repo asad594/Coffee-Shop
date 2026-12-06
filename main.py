@@ -1,5 +1,6 @@
 """Bean & Brew Coffee Shop - console application."""
 
+from history import history_text, save_order
 from menu import menu_text
 from order import Order
 
@@ -10,6 +11,7 @@ OPTIONS = """
 4. Apply discount code
 5. View bill
 6. Checkout
+7. View order history
 0. Exit"""
 
 
@@ -38,9 +40,15 @@ def main():
             elif choice == "5":
                 print(order.receipt())
             elif choice == "6":
+                if not order.items:
+                    print("The order is empty.")
+                    continue
                 print(order.receipt())
-                print("Thank you! Please collect your order at the counter.")
+                save_order(order)
+                print("Order saved. Thank you! Please collect your order at the counter.")
                 order = Order(input("Next customer name: ").strip() or "Walk-in")
+            elif choice == "7":
+                print(history_text())
             elif choice == "0":
                 print("Goodbye!")
                 break
